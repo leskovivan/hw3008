@@ -1,0 +1,37 @@
+﻿@model IEnumerable<WebApplication11.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+    Random r = new Random();
+}
+
+<div class="container px-4 py-5" id="featured-3">
+    <h2 class="pb-2 border-bottom">Books</h2>
+
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+        @foreach (var book in Model)
+        {
+            <div class="feature col">
+                <h3 class="fs-2 mb-3">@book.Title</h3>
+
+                <div class="feature-icon d-inline-flex align-items-center justify-content-center
+                            text-bg-primary bg-gradient fs-2 mb-3"
+                     style="width:200px; height:200px;">
+                    <svg fill="#@r.Next(100000, 900000)" width="200px" height="200px" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg"></svg>
+                </div>
+
+                <ul>
+                    <li>@book.Genre</li>
+                    <li>@book.Author</li>
+                    <li>@book.Price.ToString("C")</li>
+                </ul>
+
+                <a class="icon-link d-inline-flex align-items-center"
+                   asp-action="Details" asp-route-id="@book.Id">
+                    View Details
+                </a>
+            </div>
+        }
+    </div>
+</div>
